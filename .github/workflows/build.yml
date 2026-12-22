@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o UNIVERSAL-AI-phase2*.zip
+      - run: unzip -o "$(ls UNIVERSAL-AI-phase*.zip | sort -V | tail -1)"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
